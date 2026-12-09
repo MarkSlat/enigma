@@ -98,19 +98,19 @@ def encode(roaters: list[Roater], message: str):
 
         encode_4 = (pos3 + val) % 26
 
-        val = roaters[2].wiring[encode_4]
+        val = roaters[2].wiring.index(encode_4)
 
         l = letters[val]
 
         encode_5 = (pos2 + val) % 26
 
-        val = roaters[1].wiring[encode_5]
+        val = roaters[1].wiring.index(encode_5)
 
         l = letters[val]
 
         encode_6 = (pos1 + val) % 26
 
-        val = roaters[0].wiring[encode_6]
+        val = roaters[0].wiring.index(encode_6)
 
         l = letters[val]
 
@@ -133,7 +133,7 @@ def encode(roaters: list[Roater], message: str):
 
 
 
-# test = "The quick brown fox jumps over the lazy dog"
+test = "The quick brown fox jumps over the lazy dog"
 
 test = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
 
