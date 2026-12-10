@@ -1,29 +1,35 @@
-
-
 from math import floor
+import time
 
 
 class Roater:
-    def __init__(self, wiring, turnover, start):
-        self.wiring = wiring
-        self.turnover = turnover
+    def __init__(self, start: int, turnover: int, wiring: list[int]):
         self.start = start
+        self.turnover = turnover
+        self.wiring = wiring
+
+class Reflector:
+    def __init__(self, wiring: list[int]):
+        self.wiring = wiring
 
 # Rotor_I = ["EKMFLGDQVZNTOWYHXUSPAIBRCJ"]
-# Rotor_I = ['E', 'K', 'M', 'F', 'L', 'G', 'D', 'Q', 'V', 'Z', 'N', 'T', 'O', 'W', 'Y', 'H', 'X', 'U', 'S', 'P', 'A', 'I', 'B', 'R', 'C', 'J']
-# Rotor_I = [20, 22, 24, 6, 0, 3, 5, 15, 21, 25, 1, 4, 2, 10, 12, 19, 7, 23, 18, 11, 17, 8, 13, 16, 14, 9]
+# Rotor_I = ['E', 'K', 'M', 'F', 'L', 'G', 'D', 'Q', 'V', 'Z', 'N',
+# 'T', 'O', 'W', 'Y', 'H', 'X', 'U', 'S', 'P', 'A', 'I', 'B', 'R', 'C',
+# 'J']
+# Rotor_I = [20, 22, 24, 6, 0, 3, 5, 15, 21, 25, 1, 4, 2, 10, 12, 19,
+# 7, 23, 18, 11, 17, 8, 13, 16, 14, 9]
 # Rotor_I_Noch = 'Q'
 # Rotor_I_Noch = 7
 
-rotor_I = Roater([4, 10, 12, 5, 11, 6, 3, 16, 21, 25, 13, 19, 14, 22, 24, 7, 23, 20, 18, 15, 0, 8, 1, 17, 2, 9], 7, 0)
+rotor_I = Roater(0, 16, [4, 10, 12, 5, 11, 6, 3, 16, 21, 25, 13, 19, 14, 22, 24, 7, 23, 20, 18, 15, 0, 8, 1, 17, 2, 9])
 
-rotor_II = Roater([0, 9, 3, 10, 18, 8, 17, 20, 23, 1, 11, 7, 22, 19, 12, 2, 16, 6, 25, 13, 15, 24, 5, 21, 14, 4], 25, 0)
+rotor_II = Roater(0, 4, [0, 9, 3, 10, 18, 8, 17, 20, 23, 1, 11, 7, 22, 19,12, 2, 16, 6, 25, 13, 15, 24, 5, 21, 14, 4])
 
-rotor_III = Roater([1, 3, 5, 7, 9, 11, 2, 15, 17, 19, 23, 21, 25, 13, 24, 4, 8, 22, 6, 0, 10, 12, 20, 18, 16, 14], 11, 0)
+rotor_III = Roater(0, 21, [1, 3, 5, 7, 9, 11, 2, 15, 17, 19, 23, 21, 25, 13, 24, 4, 8, 22, 6, 0, 10, 12, 20, 18, 16, 14])
 
-rotor_IV = Roater([7, 25, 22, 21, 0, 17, 19, 13, 11, 6, 20, 15, 23, 16, 2, 4, 9, 12, 1, 18, 10, 3, 24, 14, 8, 5], 6, 0)
+rotor_IV = Roater(0, 6, [4, 18, 14, 21, 15, 25, 9, 0, 24, 16, 20, 8, 17, 7, 23, 11, 13, 5, 19, 6, 10, 3, 2, 12, 22, 1])
 
-rotor_V = Roater([16, 2, 24, 11, 23, 22, 4, 13, 5, 19, 25, 14, 18, 12, 21, 9, 20, 3, 10, 6, 8, 0, 17, 15, 7, 1], 1, 0)
+rotor_V = Roater(0, 1, [21, 25, 1, 17, 6, 8, 19, 24, 20, 15, 18, 3, 13, 7, 11, 23, 0, 22, 12, 9, 16, 14, 5, 4, 2, 10])
 
 # Rotor_II = ["AJDKSIRUXBLHWTMCQGZNPYFVOE"]
 # Rotor_II = ['A', 'J', 'D', 'K', 'S', 'I', 'R', 'U', 'X', 'B', 'L', 'H', 'W', 'T', 'M', 'C', 'Q', 'G', 'Z', 'N', 'P', 'Y', 'F', 'V', 'O', 'E']
@@ -52,7 +58,7 @@ rotor_V = Roater([16, 2, 24, 11, 23, 22, 4, 13, 5, 19, 25, 14, 18, 12, 21, 9, 20
 letters = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M",
            "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"]
 
-reflector_b = [24, 17, 20, 7, 16, 18, 11, 3, 15, 23, 13, 6, 14, 10, 12, 8, 4, 1, 5, 25, 2, 22, 21, 9, 0, 19]
+reflector_b = Reflector([24, 17, 20, 7, 16, 18, 11, 3, 15, 23, 13, 6, 14, 10, 12, 8, 4, 1, 5, 25, 2, 22, 21, 9, 0, 19])
 
 
 def encode(roaters: list[Roater], message: str):
@@ -68,9 +74,9 @@ def encode(roaters: list[Roater], message: str):
 
         pos1 = (roaters[0].start + i) % 26
 
-        pos2 = floor((roaters[1].start + roaters[0].turnover + i)/26) % 26
+        pos2 = (floor((i + (25 - roaters[0].turnover))/26) + roaters[1].start) % 26
 
-        pos3 = floor((roaters[2].start + roaters[1].turnover + i)/26**2) % 26
+        pos3 = (floor((i + (25 - roaters[1].turnover))/26**2) + roaters[2].start) % 26
 
         current = letters.index(letter)
 
@@ -98,7 +104,7 @@ def encode(roaters: list[Roater], message: str):
 
         l = letters[val]
 
-        val = reflector_b[val]
+        val = reflector_b.wiring[val]
 
         l = letters[val]
 
@@ -126,6 +132,8 @@ def encode(roaters: list[Roater], message: str):
 
         l = letters[val]
 
+        # print("Rotors positions: ", letters[pos3], letters[pos2], letters[pos1], " | ", letter, " -> ", l)
+
         cypher.append(letters[val])
 
     s = ''
@@ -138,10 +146,25 @@ def encode(roaters: list[Roater], message: str):
 
 test = "The quick brown fox jumps over the lazy dog"
 
+# test = "THEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOG"
+
+# test = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+
+# test = "Hello Dennis"
+start = time.time()
+
+test = "OPCILLAZFXLQTDNLGGLEKDIZOKQKGXIEZKD"
+
+# for i in range(1, 1_000_000):
 output = encode(roaters=[rotor_III, rotor_II, rotor_I], message=test)
 
+end = time.time()
+
+elapsed = end - start
+print(f"Elapsed time: {elapsed:.2f} seconds")
+
 print(output)
 
-output = encode(roaters=[rotor_III, rotor_II, rotor_I], message=output)
+# output = encode(roaters=[rotor_III, rotor_II, rotor_I], message=output)
 
-print(output)
+# print(output)
