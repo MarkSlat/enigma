@@ -20,7 +20,7 @@ ROTOR_V = Roater(25, [21, 25, 1, 17, 6, 8, 19, 24, 20, 15, 18, 3, 13, 7, 11, 23,
 
 REFLECTOR_B = Reflector([24, 17, 20, 7, 16, 18, 11, 3, 15, 23, 13, 6, 14, 10, 12, 8, 4, 1, 5, 25, 2, 22, 21, 9, 0, 19])
 
-def run(message: str, roaters: list[Roater], startPositions: list[int] = [0, 0, 0]) -> str:
+def run(message: str, roaters: list[Roater], startPositions: list[int], reflector: Reflector) -> str:
     message = message.replace(' ', '')
     message = message.upper()
     message = list(message)
@@ -63,7 +63,7 @@ def run(message: str, roaters: list[Roater], startPositions: list[int] = [0, 0, 
 
         l = LETTERS[val]
 
-        val = REFLECTOR_B.wiring[val]
+        val = reflector.wiring[val]
 
         l = LETTERS[val]
 
@@ -115,7 +115,7 @@ start = time.time()
 test = "OPCILLAZFXLQTDNLGGLEKDIZOKQKGXIEZKD"
 
 # for i in range(1, 1_000_000):
-output = run(roaters=[ROTOR_III, ROTOR_II, ROTOR_I], message=test)
+output = run(roaters=[ROTOR_III, ROTOR_II, ROTOR_I], message=test, startPositions=[0, 0, 0], reflector=REFLECTOR_B)
 
 end = time.time()
 
