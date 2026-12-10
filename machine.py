@@ -27,57 +27,48 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
     output = []
 
-    for i, letter in enumerate(message):
+    if len(roaters) != len(startPositions):
+        raise ValueError
 
+    for i, letter in enumerate(message):
         i += 1
 
-        pos1 = (startPositions[0] + i) % 26
+        roaterPositions = []
 
-        pos2 = (floor((i + (25 - roaters[0].turnover))/26) + startPositions[1]) % 26
+        for j, startPosition in enumerate(startPositions):
+            pos = 0
 
-        pos3 = (floor((i + (25 - roaters[1].turnover))/26**2) + startPositions[2]) % 26
+            if j == 0:
+                pos = (startPositions[0] + i) % 26
+            else:
+                pos = (floor((i + (25 - roaters[-j].turnover))/26**j) + startPosition) % 26
+
+            roaterPositions.append(pos)
+
+        roaterPositions = list(reversed(roaterPositions))
 
         current = LETTERS.index(letter)
 
-        encode_1 = (pos1 + current) % 26
+        for j in range(len(roaterPositions)):
+            j += 1
 
-        val = roaters[0].wiring[encode_1]
+            current = (roaterPositions[-j] + current) % 26
 
-        val = (val - pos1) % 26
+            current = roaters[-j].wiring[current]
 
-        encode_2 = (pos2 + val) % 26
+            current = (current - roaterPositions[-j]) % 26
 
-        val = roaters[1].wiring[encode_2]
+            v=LETTERS[current]
 
-        val = (val - pos2) % 26
+        current = reflector.wiring[current]
 
-        encode_3 = (pos3 + val) % 26
+        for j in range(len(roaterPositions)):
+            current = (roaterPositions[j] + current) % 26
+            current = roaters[j].wiring.index(current)
+            current = (current - roaterPositions[j]) % 26
 
-        val = roaters[2].wiring[encode_3]
 
-        val = (val - pos3) % 26
-
-        val = reflector.wiring[val]
-
-        encode_4 = (pos3 + val) % 26
-
-        val = roaters[2].wiring.index(encode_4)
-
-        val = (val - pos3) % 26
-
-        encode_5 = (pos2 + val) % 26
-
-        val = roaters[1].wiring.index(encode_5)
-
-        val = (val - pos2) % 26
-
-        encode_6 = (pos1 + val) % 26
-
-        val = roaters[0].wiring.index(encode_6)
-
-        val = (val - pos1) % 26
-
-        output.append(LETTERS[val])
+        output.append(LETTERS[current])
 
     s = ''
 
@@ -91,12 +82,15 @@ test = "The quick brown fox jumps over the lazy dog"
 
 test = "OPCILLAZFXLQTDNLGGLEKDIZOKQKGXIEZKD"
 
+
+# test="AAAAAAA"
+
 start = time.time()
 
 # for i in range(1, 1_000_000):
 #     if i % 100_000 == 0:
 #         print(f"Iteration: {i}")
-output = run(roaters=[ROTOR_III, ROTOR_II, ROTOR_I], message=test, startPositions=[0, 0, 0], reflector=REFLECTOR_B)
+output = run(roaters=[ROTOR_I, ROTOR_II, ROTOR_III], message=test, startPositions=[0, 0, 0], reflector=REFLECTOR_B)
 
 end = time.time()
 
