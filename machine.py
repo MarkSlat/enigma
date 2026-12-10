@@ -64,7 +64,7 @@ def encode(roaters: list[Roater], message: str):
 
     for i, letter in enumerate(message):
 
-        # i += 1
+        i += 1
 
         pos1 = (roaters[0].start + i) % 26
 
@@ -78,17 +78,23 @@ def encode(roaters: list[Roater], message: str):
 
         val = roaters[0].wiring[encode_1]
 
+        val = (val - pos1) % 26
+
         l = letters[val]
 
         encode_2 = (pos2 + val) % 26
 
         val = roaters[1].wiring[encode_2]
 
+        val = (val - pos2) % 26
+
         l = letters[val]
 
         encode_3 = (pos3 + val) % 26
 
         val = roaters[2].wiring[encode_3]
+
+        val = (val - pos3) % 26
 
         l = letters[val]
 
@@ -100,11 +106,15 @@ def encode(roaters: list[Roater], message: str):
 
         val = roaters[2].wiring.index(encode_4)
 
+        val = (val - pos3) % 26
+
         l = letters[val]
 
         encode_5 = (pos2 + val) % 26
 
         val = roaters[1].wiring.index(encode_5)
+
+        val = (val - pos2) % 26
 
         l = letters[val]
 
@@ -112,50 +122,26 @@ def encode(roaters: list[Roater], message: str):
 
         val = roaters[0].wiring.index(encode_6)
 
+        val = (val - pos1) % 26
+
         l = letters[val]
 
         cypher.append(letters[val])
-
-    # print(cypher)
 
     s = ''
 
     for c in cypher:
         s += c
 
-    print(s)
-
     return s
-
-
-
-# encode(roaters=[rotor_I, rotor_II, rotor_III], message='Standard military Enigma')
-
 
 
 test = "The quick brown fox jumps over the lazy dog"
 
-test = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-
 output = encode(roaters=[rotor_III, rotor_II, rotor_I], message=test)
 
-encode(roaters=[rotor_III, rotor_II, rotor_I], message=output)
+print(output)
 
-# new_order = []
+output = encode(roaters=[rotor_III, rotor_II, rotor_I], message=output)
 
-# for letter in Letters:
-#     if letter in Rotor_V:
-#         index = Rotor_V.index(letter)
-#         new_order.append(index)
-
-
-# print(Rotor_V.index(Rotor_V_Noch))
-
-# print(new_order)
-# print(len(new_order))
-# print(Rotor_V)
-# print(list("VZBRGITYUPSDNHLXAWMJQOFECK"))
-
-
-
-# print(len(Letters))
+print(output)
