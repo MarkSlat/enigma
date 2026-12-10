@@ -25,7 +25,7 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
     message = message.upper()
     message = list(message)
 
-    cypher = []
+    output = []
 
     for i, letter in enumerate(message):
 
@@ -45,15 +45,11 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
         val = (val - pos1) % 26
 
-        l = LETTERS[val]
-
         encode_2 = (pos2 + val) % 26
 
         val = roaters[1].wiring[encode_2]
 
         val = (val - pos2) % 26
-
-        l = LETTERS[val]
 
         encode_3 = (pos3 + val) % 26
 
@@ -61,11 +57,7 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
         val = (val - pos3) % 26
 
-        l = LETTERS[val]
-
         val = reflector.wiring[val]
-
-        l = LETTERS[val]
 
         encode_4 = (pos3 + val) % 26
 
@@ -73,15 +65,11 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
         val = (val - pos3) % 26
 
-        l = LETTERS[val]
-
         encode_5 = (pos2 + val) % 26
 
         val = roaters[1].wiring.index(encode_5)
 
         val = (val - pos2) % 26
-
-        l = LETTERS[val]
 
         encode_6 = (pos1 + val) % 26
 
@@ -89,15 +77,11 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
         val = (val - pos1) % 26
 
-        l = LETTERS[val]
-
-        # print("Rotors positions: ", LETTERS[pos3], LETTERS[pos2], LETTERS[pos1], " | ", letter, " -> ", l)
-
-        cypher.append(LETTERS[val])
+        output.append(LETTERS[val])
 
     s = ''
 
-    for c in cypher:
+    for c in output:
         s += c
 
     return s
@@ -105,16 +89,13 @@ def run(message: str, roaters: list[Roater], startPositions: list[int], reflecto
 
 test = "The quick brown fox jumps over the lazy dog"
 
-# test = "THEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOGTHEQUICKBROWNFOXJUMPSOVERTHELAZYDOG"
-
-# test = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-
-# test = "Hello Dennis"
-start = time.time()
-
 test = "OPCILLAZFXLQTDNLGGLEKDIZOKQKGXIEZKD"
 
+start = time.time()
+
 # for i in range(1, 1_000_000):
+#     if i % 100_000 == 0:
+#         print(f"Iteration: {i}")
 output = run(roaters=[ROTOR_III, ROTOR_II, ROTOR_I], message=test, startPositions=[0, 0, 0], reflector=REFLECTOR_B)
 
 end = time.time()
