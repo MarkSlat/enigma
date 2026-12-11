@@ -58,16 +58,10 @@ def run(message: str, roaters: list[Roater] | tuple[Roater], startPositions: lis
 
         current = LETTERS.index(letter)
 
-        for j in range(len(roaterPositions)):
-            j += 1
-
+        for j in range(1, len(roaterPositions) + 1):
             current = (roaterPositions[-j] + current) % 26
-
             current = roaters[-j].wiring[current]
-
             current = (current - roaterPositions[-j]) % 26
-
-            v=LETTERS[current]
 
         current = reflector.wiring[current]
 
